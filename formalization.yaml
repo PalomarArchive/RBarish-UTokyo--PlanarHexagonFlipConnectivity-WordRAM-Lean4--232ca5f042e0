@@ -1,0 +1,185 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Submission "Flip connectivity under hexagonal face flips, decided exactly by Pfaffians": Challenge
+# DeterministicFlipChallenge.lean, Solution DeterministicFlipSolution.lean, comparator
+# configuration comparator.json (paths relative to the repository root).
+version: "v0.4"
+
+project:
+  name: "Flip connectivity of perfect matchings under hexagonal face flips, decided exactly by Pfaffians modulo the first 2|E| + 3 primes, on a word RAM, in Lean 4"
+  description: >-
+    A Lean 4 and Mathlib formalization of an exact decision procedure, on an
+    explicit word RAM, for the connectivity of the perfect matchings of a
+    hexagonal plane graph under hexagonal face flips. A hexagonal plane graph
+    is a finite simple graph with a rotation system satisfying Euler's formula
+    |V| + |F| = |E| + 2 (F the set of faces), a designated outer face and a
+    designated set of other faces (the defects), such that every remaining face
+    is a hexagon, bounded by six darts with six distinct tails; the graph is
+    2-connected, every vertex has degree 2 or 3, and a vertex of degree 2 lies
+    on the outer face or on a defect. A hexagonal face flip replaces a perfect
+    matching M, in which a hexagonal face alternates, by M with the matched and
+    unmatched edges of that face exchanged; the graph is flip connected if every
+    perfect matching is reached from every other by hexagonal face flips. One theorem is compared: there are six fixed word programs for a word
+    RAM (unit cost per instruction, natural registers and memory cells bounded
+    by a word bound W along the run; the machine also has exact real registers,
+    and a word program contains no instruction that uses them) such that (i)
+    isPrime, on the input [q], prints [1] if q is prime and [0] otherwise,
+    within 8 floor(sqrt q) + 16 steps whenever W >= 4q + 8; (ii) for every
+    hexagonal plane graph with n vertices and edge set E and every numbering of
+    its faces, darts and vertices, orient (on a fixed encoding of the rotation system), ray
+    (on that encoding and the number of a defect) and, for every prime p, defect
+    and z = 1 or z = -1, the chain signs, build, detMod (each reading what the
+    previous program printed) run within the stated step and word bounds (225n +
+    99 and 189n + 86 steps for orient and ray; 84n + 18, 9n^2 + 66n + 21 and
+    11n^3 + 37n^2 + 12n floor(log2 p) + 62n + 17 steps for the chain), the chain
+    printing one word; (iii) the first 2|E| + 3 primes are at most 16 (2|E| +
+    3)^2; and (iv) the graph is flip connected exactly when, for each of the
+    first 2|E| + 3 primes, the words printed for z = 1 and z = -1 agree for
+    every defect. The programs compute the determinants, modulo p, of the signed
+    adjacency matrices of a Kasteleyn orientation with the edges crossed by the
+    ray weighted by z; the theorem itself states only the runs and the exact
+    decision. The proofs use only the axioms propext, Classical.choice and
+    Quot.sound.
+  authors:
+    - "Robert D. Barish"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Robert D. Barish"
+
+classification:
+  arxiv: [math.CO, cs.DS]
+  msc2020: [05C70, 05C10, 05C85, 68Q25, 68W40]
+
+sources:
+  - title: "Pfaffian test modulo the first 2|E| + 3 primes for flip connectivity on the word RAM"
+    authors:
+      - "Robert D. Barish"
+    type: original-proof
+    relationship: other
+    note: >-
+      The decision procedure and its proof are original to this formalization. A
+      Pfaffian test with crossing weights z = 1, -1 is one-sided modulo a prime
+      (under flip connectivity the two values agree for every prime; otherwise
+      they agree, for all defects at once, for at most 2|E| + 2 primes, an
+      integer bound by the size of the determinants), so testing the first 2|E|
+      + 3 primes decides exactly. The primes are found by trial division, and
+      the bound 16 (2|E| + 3)^2 on them follows from 2^N <= (N + 1) N^pi(N).
+  - title: "Dimer statistics and phase transitions"
+    authors:
+      - "P. W. Kasteleyn"
+    type: paper
+    location: "Journal of Mathematical Physics 4 (1963), 287-293"
+    relationship: background
+    note: >-
+      Kasteleyn orientations of plane graphs and the Pfaffian of the signed
+      adjacency matrix, whose square is the determinant computed by the
+      programs.
+  - title: "Spaces of domino tilings"
+    authors:
+      - "N. C. Saldanha"
+      - "C. Tomei"
+      - "M. A. Casarin Jr."
+      - "D. Romualdo"
+    type: paper
+    location: "Discrete and Computational Geometry 14 (1995), 207-233"
+    relationship: background
+    note: >-
+      Spaces of domino tilings under flips, with an invariant (the flux)
+      separating tilings of regions with holes that flips cannot join; here the
+      parity of the number of matched edges crossed by a ray from a defect plays
+      a comparable role.
+  - title: "Plane elementary bipartite graphs"
+    authors:
+      - "H. Zhang"
+      - "F. Zhang"
+    type: paper
+    location: "Discrete Applied Mathematics 105 (2000), 291-311"
+    relationship: background
+    note: >-
+      Perfect matchings of plane bipartite graphs joined by flips of alternating
+      faces (the Z-transformation graph), and its connectivity for plane
+      elementary bipartite graphs; background for flip connectivity under
+      hexagonal face flips.
+  - title: "Conway's tiling groups"
+    authors:
+      - "W. P. Thurston"
+    type: paper
+    location: "American Mathematical Monthly 97 (1990), 757-773"
+    relationship: background
+    note: "Height functions of perfect matchings of plane graphs, used in the proof of flip connectivity."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proved: FlipConnectivity.deterministic_pfaffian_test, the theorem stated in
+    DeterministicFlipChallenge.lean and proved in DeterministicFlipSolution.lean
+    (from FlipConnectivity/Decide/Deterministic.lean), compared by lake
+    comparator with comparator.json. The library
+    FlipConnectivity of this repository also proves the randomized Pfaffian test
+    (FlipConnectivity.PfaffianRun.pfaffian_test), the bound nth_prime_le on the
+    first primes, and a bound of 200000 (d + 1)(n + 1)^4 on the total number of
+    steps of the runs of the test for d defects
+    (FlipConnectivity.deterministic_steps_le), using that a hexagonal plane
+    graph has at most 3n/2 edges
+    (FlipConnectivity.Spec.PlaneHexGraph.two_mul_card_edges_le). Not
+    formalized: the correspondence between rotation systems and topological
+    embeddings in the plane; the procedure is a sequence of runs of fixed
+    programs, the choice of the next run being described in the statement rather
+    than compiled into one program.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "claude.ai"
+      tool_setup: >-
+        Claude Opus 5.5 (Anthropic) was used, as agents under the direction of
+        the author, for the Lean formalization and the documentation. The author
+        set the task, the target statements and the requirements. Tools: Lean
+        v4.35.0-rc2 and Lake, Mathlib, the toolchain's lake comparator and
+        independent kernels.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud container"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+
+fidelity:
+  divergences: >-
+    (1) Plane graphs are rotation systems of simple graphs satisfying Euler's
+    formula, not drawings; that these are exactly the plane embeddings is
+    classical and not formalized. The outer face and the defects are designated
+    faces. (2) The running-time statements are about one explicit machine and
+    fixed input encodings, for word programs (WordRAM.Program.IsWord: no real
+    instruction, checked by the kernel on the compiled code), with the faces,
+    darts and vertices numbered by arbitrary bijections. (3) The procedure is a
+    pipeline of runs of fixed programs, each reading what an earlier run
+    printed; the bookkeeping between runs (testing q = 0, 1, 2, ... for
+    primality until 2|E| + 3 primes are found, running the chain for each of
+    them, each defect and z = 1, -1, and comparing the words) is described in
+    the statement, not compiled into a single program. (4) The theorem does not
+    state what the printed words are, only the runs, their bounds and the exact
+    decision.
+
+review:
+  status: "unreviewed"
+  reviewers: []
+  notes: >-
+    No claims beyond the verification report for the submitted commit. The
+    proofs have not been reviewed by a person.
+
+alignment:
+  namespace: "FlipConnectivity"
+  statements:
+    - source: "Pfaffian test modulo the first 2|E| + 3 primes for flip connectivity (original to this formalization), with Kasteleyn's Pfaffian method"
+      lean: "FlipConnectivity.deterministic_pfaffian_test"
+      module: "DeterministicFlipSolution"
+      status: proved
+
+acknowledgements: >-
+  Mathlib and the Lean community; the Lean toolchain's lake comparator and
+  independent kernels.

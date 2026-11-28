@@ -1,0 +1,14 @@
+{
+  "challenge_module": "DeterministicFlipChallenge",
+  "solution_module": "DeterministicFlipSolution",
+  "theorem_names": [
+    "FlipConnectivity.deterministic_pfaffian_test"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
